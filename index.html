@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORTHERN TRADING CLUB VIP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .hero-bg { 
+      background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);
+      animation: glow 30s linear infinite;
+    }
+    @keyframes glow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+    .signal-card {
+      background: linear-gradient(145deg, #1f2937, #111827);
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .signal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgb(16 185 129 / 0.3);
+    }
+    .direction-badge {
+      padding: 10px 28px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 9999px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 12px -2px rgb(16 185 129 / 0.3);
+    }
+    .live-dot { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .nav-link { position: relative; }
+    .nav-link:after { content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0; background-color: #10b981; transition: width 0.3s ease; }
+    .nav-link:hover:after { width: 100%; }
+    .toast { animation: slideUp 0.4s ease forwards; }
+    @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .admin-panel { background: linear-gradient(145deg, #18181b, #27272a); }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
+
+  <header class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-chart-line text-4xl text-emerald-500"></i>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tighter">NORTHERN TRADING CLUB</h1>
+          <p class="text-xs text-emerald-400 -mt-1">VIP SIGNALS • EST 2025</p>
+        </div>
+      </div>
+
+      <nav id="main-nav" class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#" onclick="window.showPage('home')" class="nav-link hover:text-emerald-400">Home</a>
+        <a href="#" onclick="window.showPage('signals')" class="nav-link hover:text-emerald-400">Live Signals</a>
+        <a href="#" onclick="window.showPage('performance')" class="nav-link hover:text-emerald-400">Performance</a>
+        <a href="#" onclick="window.showPage('history')" class="nav-link hover:text-emerald-400">History</a>
+        <a href="#" onclick="window.showAdminPanel()" id="admin-nav-link" class="nav-link text-emerald-500 hover:text-emerald-400 hidden"><i class="fa-solid fa-shield-halved mr-1"></i> Admin Panel</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <button onclick="window.toggleMobileNav()" class="md:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav" class="hidden md:hidden bg-zinc-900 border-b border-zinc-800 py-4">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col gap-4 text-sm font-medium">
+      <a href="#" onclick="window.showPage('home');window.toggleMobileNav()" class="py-2">Home</a>
+      <a href="#" onclick="window.showPage('signals');window.toggleMobileNav()" class="py-2">Live Signals</a>
+      <a href="#" onclick="window.showPage('performance');window.toggleMobileNav()" class="py-2">Performance</a>
+      <a href="#" onclick="window.showPage('history');window.toggleMobileNav()" class="py-2">History</a>
+    </div>
+  </div>
+
+  <main class="flex-grow">
+    
+    <div id="home-page" class="page">
+      <section class="hero-bg pt-20 pb-16 relative">
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+
+          <div class="flex items-center justify-center gap-3 sm:gap-6 mb-8">
+            <img src="https://i.ibb.co/WW98CMhb/20260329-221818.png" alt="NTC Logo" class="w-20 h-20 sm:w-28 sm:h-28 object-contain">
+            
+            <div class="inline-flex items-center gap-2 bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-[10px] sm:text-xs md:text-sm px-4 py-2.5 rounded-full whitespace-nowrap">
+              <span class="w-2 h-2 bg-emerald-400 rounded-full live-dot"></span>
+              HIGH PROBABILITY VIP SIGNALS
+            </div>
+            
+            <img src="https://i.ibb.co/WW98CMhb/20260329-221818.png" alt="NTC Logo" class="w-20 h-20 sm:w-28 sm:h-28 object-contain">
+          </div>
+          
+          <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter leading-none mb-4">NORTHERN TRADING CLUB</h1>
+          <h2 class="text-3xl md:text-5xl font-bold text-emerald-400 tracking-tighter mb-6">75%+ WIN RATE VIP SIGNALS</h2>
+          
+          <p class="text-lg md:text-xl text-zinc-300 max-w-3xl mx-auto mb-12">Premium forex & gold signals delivered with precision. Trusted by serious traders across Africa and beyond.</p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+            <button onclick="window.showPage('signals')" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-lg font-semibold flex items-center justify-center gap-3 transition-colors">
+              <i class="fa-solid fa-bolt-lightning"></i> View Live Signals
+            </button>
+            <button onclick="window.showPage('performance')" class="px-8 py-4 border border-zinc-600 hover:border-zinc-400 bg-zinc-900/50 rounded-xl text-lg font-semibold transition-colors">
+              View Performance
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center max-w-5xl mx-auto border-t border-zinc-800/80 pt-12 pb-6">
+              <div>
+                  <div class="text-4xl md:text-5xl font-bold text-emerald-400 mb-2" id="display-avg-return">+68.4%</div>
+                  <div class="text-[10px] sm:text-xs text-zinc-400 uppercase tracking-wider">Average 3-Month Return</div>
+              </div>
+              <div>
+                  <div class="text-4xl md:text-5xl font-bold text-white mb-2" id="display-win-rate">78%</div>
+                  <div class="text-[10px] sm:text-xs text-zinc-400 uppercase tracking-wider">Win Rate (2025-2026)</div>
+              </div>
+              <div>
+                  <div class="text-4xl md:text-5xl font-bold text-emerald-400 mb-2">892</div>
+                  <div class="text-[10px] sm:text-xs text-zinc-400 uppercase tracking-wider">Active VIP Members</div>
+              </div>
+              <div>
+                  <div class="text-4xl md:text-5xl font-bold text-amber-500 mb-2">3.8%</div>
+                  <div class="text-[10px] sm:text-xs text-zinc-400 uppercase tracking-wider">Max Drawdown</div>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20 bg-zinc-950 relative">
+        <div class="max-w-7xl mx-auto px-6">
+          <h3 class="text-3xl font-bold text-center mb-12 tracking-tight">Why Serious Traders Choose Northern VIP</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-emerald-500/50 transition-colors">
+              <div class="w-14 h-14 bg-emerald-900/40 rounded-2xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-shield text-2xl text-emerald-500"></i>
+              </div>
+              <h4 class="text-xl font-bold mb-3">Full Transparency</h4>
+              <p class="text-zinc-400 text-sm leading-relaxed">Every signal is tracked and verified. We share our exact entry, take profit, and stop loss levels with no hidden metrics.</p>
+            </div>
+            
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-emerald-500/50 transition-colors">
+              <div class="w-14 h-14 bg-emerald-900/40 rounded-2xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-clock text-2xl text-emerald-500"></i>
+              </div>
+              <h4 class="text-xl font-bold mb-3">Lightning Fast Delivery</h4>
+              <p class="text-zinc-400 text-sm leading-relaxed">Real-time alerts ensure you never miss a high-probability setup. Act immediately when optimal market conditions align.</p>
+            </div>
+            
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-emerald-500/50 transition-colors">
+              <div class="w-14 h-14 bg-emerald-900/40 rounded-2xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-chart-simple text-2xl text-emerald-500"></i>
+              </div>
+              <h4 class="text-xl font-bold mb-3">Proven Risk Management</h4>
+              <p class="text-zinc-400 text-sm leading-relaxed">Capital preservation is our primary priority. We utilize strict risk-to-reward ratios to protect your account from drawdowns.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="signals-page" class="page hidden max-w-7xl mx-auto px-6 py-12">
+      <div class="flex justify-between items-end mb-12">
+        <div>
+          <h2 class="text-5xl font-bold tracking-tighter">Live VIP Signals</h2>
+          <p class="text-zinc-400 mt-2 text-lg">High-probability setups • Real-time execution • Strict risk management</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 bg-emerald-900/50 px-6 py-2.5 rounded-3xl">
+            <span class="w-2 h-2 bg-emerald-400 rounded-full live-dot"></span>
+            <span class="text-emerald-400 font-medium">LIVE MARKET</span>
+          </div>
+        </div>
+      </div>
+      
+      <div id="live-signals" class="grid md:grid-cols-1 lg:grid-cols-2 gap-8"></div>
+      
+      <div id="no-signal-message" class="hidden col-span-full text-center py-24">
+        <div class="mx-auto w-24 h-24 bg-zinc-800 rounded-3xl flex items-center justify-center mb-6">
+          <i class="fa-solid fa-waveform text-5xl text-zinc-600"></i>
+        </div>
+        <h3 class="text-2xl font-semibold text-zinc-400">No Active VIP Signals</h3>
+        <p class="text-zinc-500 mt-3 max-w-md mx-auto">New high-probability signals will appear here once published by the admin.</p>
+      </div>
+    </div>
+
+    <div id="performance-page" class="page hidden max-w-7xl mx-auto px-6 py-12">
+      <h2 class="text-4xl font-bold mb-10">Performance Dashboard</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-8 bg-zinc-900 rounded-3xl p-10">
+          <canvas id="equityChart" height="140"></canvas>
+        </div>
+        <div class="lg:col-span-4 space-y-8">
+          <div class="bg-zinc-900 rounded-3xl p-10">
+            <div id="ytd-pl" class="text-6xl font-bold text-emerald-400">+$24,650</div>
+            <div class="text-zinc-400">YTD Realized P&amp;L</div>
+          </div>
+          <div class="bg-zinc-900 rounded-3xl p-10">
+            <canvas id="winRateChart" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="history-page" class="page hidden max-w-7xl mx-auto px-6 py-12">
+      <div class="flex justify-between items-end mb-10">
+        <h2 class="text-4xl font-bold">Signal History</h2>
+        <p class="text-zinc-400 text-sm">Showing verified signals</p>
+      </div>
+      <div class="bg-zinc-900 rounded-3xl overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-zinc-800">
+            <tr>
+              <th class="text-left p-6">Date</th>
+              <th class="text-left p-6">Symbol</th>
+              <th class="text-left p-6">Direction</th>
+              <th class="text-left p-6">Entry</th>
+              <th class="text-left p-6">TP / SL</th>
+              <th class="text-right p-6">Result</th>
+            </tr>
+          </thead>
+          <tbody id="history-table" class="divide-y divide-zinc-800"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="admin-page" class="page hidden max-w-7xl mx-auto px-6 py-12">
+      <div class="flex justify-between items-center mb-12">
+        <div>
+          <h2 class="text-5xl font-bold tracking-tighter">Admin Control Panel</h2>
+          <p class="text-emerald-400">Publish up to 2 VIP Signals • Update Performance</p>
+        </div>
+        <button onclick="window.logoutAdmin()" class="px-8 py-3 bg-red-600 hover:bg-red-500 rounded-2xl flex items-center gap-3">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+
+      <div class="bg-zinc-900 rounded-3xl p-10 admin-panel">
+        <h3 class="text-3xl font-bold mb-8 flex items-center gap-4">
+          <i class="fa-solid fa-paper-plane text-emerald-500"></i> Publish New VIP Signal
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-zinc-400 text-sm mb-2">Symbol</label>
+            <input id="signal-symbol" type="text" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 text-lg" placeholder="USDCHF">
+          </div>
+          <div>
+            <label class="block text-zinc-400 text-sm mb-2">Direction (BUY or SELL)</label>
+            <input id="signal-direction" type="text" maxlength="4" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 text-lg uppercase font-semibold" placeholder="BUY or SELL" value="SELL">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <div>
+            <label class="block text-zinc-400 text-sm mb-2">Entry Price</label>
+            <input id="signal-entry" type="text" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4" placeholder="1.233">
+          </div>
+          <div>
+            <label class="block text-zinc-400 text-sm mb-2">Take Profit</label>
+            <input id="signal-tp" type="text" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4" placeholder="1.8273">
+          </div>
+          <div>
+            <label class="block text-zinc-400 text-sm mb-2">Stop Loss</label>
+            <input id="signal-sl" type="text" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4" placeholder="1.92837">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div>
+            <label class="block text-zinc-400 text-sm mb-2">Confidence (%)</label>
+            <input id="signal-confidence" type="number" min="50" max="99" value="85" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4">
+          </div>
+          <div>
+            <label class="block text-zinc-400 text-sm mb-2">Time (HH:MM)</label>
+            <input id="signal-time" type="text" value="14:30" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4">
+          </div>
+        </div>
+
+        <button onclick="window.publishSignal()" class="mt-10 w-full py-6 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 rounded-3xl text-2xl font-bold flex items-center justify-center gap-4">
+          <i class="fa-solid fa-paper-plane"></i> PUBLISH VIP SIGNAL
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <button onclick="window.clearAllSignals()" class="w-full py-4 bg-red-600 hover:bg-red-700 rounded-3xl text-lg font-semibold flex items-center justify-center gap-3">
+            <i class="fa-solid fa-trash"></i> CLEAR LIVE SIGNALS
+          </button>
+          <button onclick="window.clearHistory()" class="w-full py-4 bg-red-900 hover:bg-red-800 rounded-3xl text-lg font-semibold flex items-center justify-center gap-3">
+            <i class="fa-solid fa-clock-rotate-left"></i> CLEAR HISTORY
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-12 bg-zinc-900 rounded-3xl p-10 admin-panel">
+        <h3 class="text-3xl font-bold mb-8">Update Performance Dashboard</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <label class="block text-zinc-400 text-sm mb-3">YTD Realized P&amp;L</label>
+            <input id="perf-pl" type="text" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5 text-3xl font-bold" placeholder="+$24,650">
+          </div>
+          <div>
+            <label class="block text-zinc-400 text-sm mb-3">Win Rate (%)</label>
+            <input id="perf-winrate" type="number" min="1" max="100" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5 text-3xl font-bold" placeholder="78">
+          </div>
+          <div>
+            <label class="block text-zinc-400 text-sm mb-3">Avg. 90-Day Return</label>
+            <input id="perf-return" type="text" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-5 text-3xl font-bold" placeholder="+68.4%">
+          </div>
+        </div>
+        <button onclick="window.updatePerformance()" class="mt-10 w-full py-5 bg-emerald-600 hover:bg-emerald-500 rounded-3xl text-xl font-semibold">
+          SAVE PERFORMANCE UPDATES
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-zinc-900 border-t border-zinc-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex flex-col items-center md:items-start gap-1">
+        <div class="flex items-center gap-2 text-zinc-400">
+          <i class="fa-solid fa-chart-line text-emerald-500"></i>
+          <span class="font-semibold text-zinc-300">NORTHERN TRADING CLUB</span>
+        </div>
+        <button onclick="window.showAdminLogin()" id="admin-btn" class="text-xs text-zinc-700 hover:text-zinc-400 transition-colors tracking-wide mt-1 cursor-pointer">
+          Admin Access
+        </button>
+      </div>
+      <p class="text-sm text-zinc-500">&copy; 2026 Northern Trading Club VIP. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="admin-login-modal" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-[200]">
+    <div class="bg-zinc-900 rounded-3xl p-10 w-full max-w-md relative">
+      <button onclick="window.closeAdminLogin()" class="absolute top-6 right-6 text-zinc-400 hover:text-white text-4xl leading-none">&times;</button>
+      <h3 class="text-3xl font-bold mb-8 text-center">Admin Login</h3>
+      <input id="admin-username" type="email" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 mb-4 text-lg" placeholder="Enter Email">
+      <input id="admin-password" type="password" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 mb-8 text-lg" placeholder="Enter Password">
+      <button onclick="window.performAdminLogin()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-500 rounded-2xl font-semibold text-lg">Login admin section </button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 bg-emerald-600 text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-3 toast z-[300]">
+    <i class="fa-solid fa-bell"></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, collection, addDoc, doc, setDoc, getDocs, deleteDoc, query, onSnapshot, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // Initialize Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyD8so-Sm1LD6_R3XfuqYhOkaB6QecY3yfM",
+      authDomain: "ntc-web-6d7e6.firebaseapp.com",
+      projectId: "ntc-web-6d7e6",
+      storageBucket: "ntc-web-6d7e6.firebasestorage.app",
+      messagingSenderId: "603869266659",
+      appId: "1:603869266659:web:e46bac41f9a9443180fbd6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Global State
+    let isAdmin = false;
+    let liveSignalsCount = 0;
+    
+    // UI Helpers attached to Window
+    window.showPage = (page) => {
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(page + '-page').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.toggleMobileNav = () => document.getElementById('mobile-nav').classList.toggle('hidden');
+    window.showAdminLogin = () => document.getElementById('admin-login-modal').classList.remove('hidden');
+    window.closeAdminLogin = () => document.getElementById('admin-login-modal').classList.add('hidden');
+    window.showAdminPanel = () => { if (!isAdmin) return window.showAdminLogin(); window.showPage('admin'); };
+
+    window.showToast = (message) => {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4500);
+    };
+
+    // Firebase Auth Login & Logout
+    window.performAdminLogin = async () => {
+      const email = document.getElementById('admin-username').value.trim();
+      const password = document.getElementById('admin-password').value.trim();
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        window.closeAdminLogin();
+        window.showToast("✅ Connected to Firebase securely");
+        window.showPage('admin');
+      } catch (error) {
+        alert("❌ Login Failed: " + error.message);
+      }
+    };
+
+    window.logoutAdmin = async () => {
+      await signOut(auth);
+      window.showToast("Logged out successfully");
+      window.showPage('home');
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      isAdmin = !!user;
+      if (user) {
+        document.getElementById('admin-nav-link').classList.remove('hidden');
+        document.getElementById('admin-btn').classList.add('hidden');
+      } else {
+        document.getElementById('admin-nav-link').classList.add('hidden');
+        document.getElementById('admin-btn').classList.remove('hidden');
+      }
+    });
+
+    // Publish VIP Signal
+    window.publishSignal = async () => {
+      if (!isAdmin) return alert("You must be logged in as an admin to publish.");
+      
+      const symbol = document.getElementById('signal-symbol').value.trim().toUpperCase();
+      let direction = document.getElementById('signal-direction').value.trim().toUpperCase();
+      const entry = document.getElementById('signal-entry').value.trim();
+      const tp = document.getElementById('signal-tp').value.trim();
+      const sl = document.getElementById('signal-sl').value.trim();
+      const confidence = document.getElementById('signal-confidence').value || "85";
+      const time = document.getElementById('signal-time').value || "14:30";
+
+      if (direction !== "BUY" && direction !== "SELL") return alert("Direction must be BUY or SELL");
+      if (!symbol || !entry || !tp || !sl) return alert("Please fill all required fields");
+
+      if (liveSignalsCount >= 2) {
+        if (!confirm("Maximum 2 live signals typically allowed. Add anyway?")) return;
+      }
+
+      try {
+        // Add to Live Signals Collection
+        await addDoc(collection(db, "signals"), {
+          symbol, direction, entry, tp, sl, confidence, time, timestamp: serverTimestamp()
+        });
+
+        // Add to History Collection automatically
+        await addDoc(collection(db, "history"), {
+          date: new Date().toISOString().split('T')[0],
+          symbol, direction, entry, tp, sl, result: "Active", timestamp: serverTimestamp()
+        });
+
+        window.showToast(`✅ ${symbol} signal published globally`);
+        // Clear inputs after publish
+        document.querySelectorAll('#admin-page input[type="text"]').forEach(input => {
+            if(input.id !== 'signal-direction' && input.id !== 'signal-time' && !input.id.includes('perf')) input.value = '';
+        });
+      } catch (e) { alert("Error publishing: " + e.message); }
+    };
+
+    // Update Performance Data
+    window.updatePerformance = async () => {
+      if (!isAdmin) return;
+      const ytdPL = document.getElementById('perf-pl').value.trim();
+      const winRate = parseInt(document.getElementById('perf-winrate').value) || 78;
+      const avgReturn = document.getElementById('perf-return').value.trim();
+
+      try {
+        await setDoc(doc(db, "settings", "performance"), { ytdPL, winRate, avgReturn });
+        window.showToast("Performance dashboard updated");
+      } catch (e) { alert("Error updating performance: " + e.message); }
+    };
+
+    // Clear DB Commands
+    window.clearAllSignals = async () => {
+      if (!isAdmin || !confirm("Clear all live signals globally?")) return;
+      const q = query(collection(db, "signals"));
+      const querySnapshot = await getDocs(q);
+      querySnapshot.forEach(async (document) => { await deleteDoc(doc(db, "signals", document.id)); });
+      window.showToast("All live signals cleared");
+    };
+
+    window.clearHistory = async () => {
+      if (!isAdmin || !confirm("Delete all signal history?")) return;
+      const q = query(collection(db, "history"));
+      const querySnapshot = await getDocs(q);
+      querySnapshot.forEach(async (document) => { await deleteDoc(doc(db, "history", document.id)); });
+      window.showToast("Signal history cleared");
+    };
+
+    // Listen to Firebase Realtime Updates
+    // 1. Live Signals Listener
+    onSnapshot(query(collection(db, "signals"), orderBy("timestamp", "desc")), (snapshot) => {
+      const container = document.getElementById('live-signals');
+      const noSignalEl = document.getElementById('no-signal-message');
+      
+      container.innerHTML = '';
+      liveSignalsCount = snapshot.size;
+
+      if (snapshot.empty) { noSignalEl.classList.remove('hidden'); return; }
+      noSignalEl.classList.add('hidden');
+
+      snapshot.forEach(docSnap => {
+        const signal = docSnap.data();
+        const isBuy = signal.direction === 'BUY';
+        const badgeClass = isBuy ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white';
+        const borderClass = isBuy ? 'border-emerald-500' : 'border-red-500';
+
+        container.innerHTML += `
+          <div class="signal-card rounded-3xl p-8 glass border-l-8 ${borderClass}">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="flex items-center gap-4">
+                  <span class="text-5xl font-bold tracking-tighter">${signal.symbol}</span>
+                  <span class="${badgeClass} direction-badge">${signal.direction}</span>
+                </div>
+                <div class="text-emerald-400 font-mono mt-3">${signal.time || 'Live'}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-zinc-400 tracking-widest">CONFIDENCE</div>
+                <div class="text-6xl font-bold text-emerald-400 leading-none">${signal.confidence || 85}<span class="text-3xl">%</span></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-6 mt-12">
+              <div><div class="text-xs text-zinc-400">ENTRY</div><div class="font-mono text-3xl font-semibold mt-1">${signal.entry}</div></div>
+              <div><div class="text-xs text-emerald-400">TAKE PROFIT</div><div class="font-mono text-3xl font-semibold mt-1">${signal.tp}</div></div>
+              <div><div class="text-xs text-red-400">STOP LOSS</div><div class="font-mono text-3xl font-semibold mt-1">${signal.sl}</div></div>
+            </div>
+          </div>
+        `;
+      });
+    });
+
+    // 2. History Listener
+    onSnapshot(query(collection(db, "history"), orderBy("timestamp", "desc")), (snapshot) => {
+      const tbody = document.getElementById('history-table');
+      tbody.innerHTML = '';
+      
+      snapshot.forEach(docSnap => {
+        const item = docSnap.data();
+        let resultColor = 'text-zinc-400'; 
+        if (item.result && item.result.startsWith('+')) resultColor = 'text-emerald-400';
+        else if (item.result && item.result.startsWith('-')) resultColor = 'text-red-400';
+
+        tbody.innerHTML += `
+          <tr>
+            <td class="p-6">${item.date}</td>
+            <td class="p-6 font-medium">${item.symbol}</td>
+            <td class="p-6"><span class="${item.direction==='BUY' ? 'text-emerald-400' : 'text-red-400'} font-semibold">${item.direction}</span></td>
+            <td class="p-6 font-mono">${item.entry}</td>
+            <td class="p-6 font-mono">${item.tp} / ${item.sl}</td>
+            <td class="p-6 text-right ${resultColor} font-semibold">${item.result || 'Active'}</td>
+          </tr>
+        `;
+      });
+    });
+
+    // 3. Performance Settings Listener
+    onSnapshot(doc(db, "settings", "performance"), (docSnap) => {
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        
+        // Update DOM elements
+        document.getElementById('ytd-pl').textContent = data.ytdPL || "+$0";
+        document.getElementById('display-win-rate').textContent = (data.winRate || 78) + "%";
+        document.getElementById('display-avg-return').textContent = data.avgReturn || "+0%";
+        
+        // Pre-fill Admin Inputs
+        document.getElementById('perf-pl').value = data.ytdPL || "";
+        document.getElementById('perf-winrate').value = data.winRate || 78;
+        document.getElementById('perf-return').value = data.avgReturn || "";
+
+        // Re-draw Charts with live Win Rate
+        if (window.winRateChartInstance) window.winRateChartInstance.destroy();
+        window.winRateChartInstance = new Chart(document.getElementById('winRateChart'), {
+          type: 'doughnut',
+          data: { datasets: [{ data: [data.winRate || 78, 100 - (data.winRate || 78)], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 8 }] },
+          options: { cutout: '82%', plugins:{legend:{display:false}} }
+        });
+      }
+    });
+
+    // Draw static Equity Chart on Load
+    window.onload = () => { 
+      window.showPage('home'); 
+      if (window.equityChartInstance) window.equityChartInstance.destroy();
+      window.equityChartInstance = new Chart(document.getElementById('equityChart'), {
+        type: 'line',
+        data: { labels: ['Jan','Feb','Mar'], datasets: [{ data: [14200,18900,24650], borderColor:'#10b981', tension:0.4, borderWidth:5 }] },
+        options: { plugins:{legend:{display:false}}, scales: { y: { grid: { color: '#27272a' } }, x: { grid: { color: '#27272a' } } } }
+      });
+    };
+  </script>
+</body> 
+</html>
+    
+  </body>
+  
+</html>
